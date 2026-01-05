@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Esma ❤️</title>
+
+<style>
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle at top,#1b0033,#000);
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* YILDIZ CANVAS */
+canvas{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+}
+
+/* KALPLER */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    font-size:18px;
+    animation:rise 10s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes rise{
+    from{transform:translateY(0); opacity:0;}
+    to{transform:translateY(-120vh); opacity:1;}
+}
+
+/* AÇILIŞ BUTONU */
+#openBtn{
+    margin-top:40vh;
+    padding:24px 55px;
+    font-size:26px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff5fa2;
+    cursor:pointer;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+/* İÇERİK */
+#content{
+    display:none;
+    text-align:center;
+    padding:30px;
+}
+
+h1{
+    font-size:50px;
+    margin-bottom:5px;
+    animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px #ff7eb3;}
+    to{text-shadow:0 0 35px #7afcff;}
+}
+
+p{
+    font-size:20px;
+    opacity:0.9;
+}
+
+/* FOTOĞRAFLAR */
+.gallery img{
+    width:260px;
+    height:370px;
+    object-fit:cover;
+    border-radius:30px;
+    margin:20px;
+    box-shadow:0 0 35px rgba(255,255,255,0.6);
+    animation:fadeUp 2.5s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(50px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<div style="text-align:center">
+    <button id="openBtn" onclick="openLove()">💖 Bana Tıkla 💖</button>
+</div>
+
+<div id="content">
+    <h1>Esma ❤️</h1>
+    <p>Gecem sensen, yıldızlar sadece detay…</p>
+
+    <div class="gallery">
+        <img src="foto1.jpg.jpeg">
+        <img src="foto2.jpg.jpeg">
+    </div>
+
+    <h2>💞 Seni Çok Seviyorum 💞</h2>
+</div>
+
+<script>
+/* YILDIZLAR */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+}
+resize();
+addEventListener("resize", resize);
+
+const colors=["#ff7eb3","#7afcff","#fff740","#9d7bff","#ff9f43","#00ffcc"];
+let stars=[];
+
+for(let i=0;i<180;i++){
+    stars.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2+0.5,
+        c:colors[Math.floor(Math.random()*colors.length)],
+        a:Math.random(),
+        s:Math.random()*0.02+0.005
+    });
+}
+
+function animateStars(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(star=>{
+        star.a+=star.s;
+        if(star.a>1||star.a<0) star.s*=-1;
+        ctx.globalAlpha=star.a;
+        ctx.fillStyle=star.c;
+        ctx.beginPath();
+        ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+        ctx.fill();
+    });
+    requestAnimationFrame(animateStars);
+}
+animateStars();
+
+/* KALPLER */
+function createHeart(){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=Math.random()*10+14+"px";
+    h.style.animationDuration=Math.random()*5+6+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),10000);
+}
+
+/* AÇILIŞ */
+function openLove(){
+    document.getElementById("openBtn").style.display="none";
+    document.getElementById("content").style.display="block";
+    setInterval(createHeart,800);
+}
+</script>
+
+</body>
+</html>
